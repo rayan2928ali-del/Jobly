@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobly | A website from a video game</title>
+<meta name="description" content="Jobly is a fictional job website from a video game. Its Sacramento jobs and businesses are not real. Look around, apply as a character and try the interview practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101C30'/%3E%3Cpath d='M19 7v12a5 5 0 0 1-10 0' fill='none' stroke='%23A3E635' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>try{const t=localStorage.getItem('jobly.theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('jobly.motion')==='off')document.documentElement.dataset.motion='off';if(!sessionStorage.getItem('jobly.in')){document.documentElement.classList.add('intro');sessionStorage.setItem('jobly.in','1')}}catch(e){}</script>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><i></i><div><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#A3E635"/><path d="M19 8v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#101C30" stroke-width="4.5" stroke-linecap="round"/></svg><b>Jobly</b></div></div>
+<button class="skip" data-act="skip">Skip to main content</button>
+<p class="demo" id="demo"></p>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Jobly home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#A3E635"/><path d="M19 8v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#101C30" stroke-width="4.5" stroke-linecap="round"/></svg>Jobly</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#jobs">Find jobs</a>
+      <a href="#ready">Get ready</a>
+      <a href="#applications">My applications</a>
+      <a href="#employers">For employers</a>
+    </nav>
+    <a class="acct" id="acct" href="#join">Sign up</a>
+    <button class="icon" id="theme" data-act="theme" aria-label="Switch between light and dark mode"></button>
+    <button class="icon" id="menu" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"><div class="wrap sec"><p>Loading Jobly…</p></div></main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#home">Jobly</a><p>First jobs for teens ages 16 to 18 in <span id="city"></span>. Finding a job is always free.</p><p class="small" id="fiction"></p><button class="btn sm" id="motion" data-act="motion"></button></div>
+    <nav aria-label="For teens"><b>For teens</b><a href="#jobs">Find jobs</a><a href="#ready">Get ready</a><a href="#plus">Video lessons</a><a href="#account">My account</a><a href="#applications">My applications</a><a href="#safety">Stay safe</a></nav>
+    <nav aria-label="For employers"><b>For employers</b><a href="#employers">Post a job</a><a href="#dashboard">Dashboard</a><a href="#review">Staff review desk</a></nav>
+    <nav aria-label="About Jobly"><b>Jobly</b><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#privacy">Privacy &amp; terms</a></nav>
+  </div>
+</footer>
+<div id="chat"></div>
+<dialog id="dlg" aria-labelledby="dlg-h"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">Jobly needs JavaScript to run.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/art.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/pages-account.js"></script>
+<script src="js/pages-teen.js"></script>
+<script src="js/pages-ready.js"></script>
+<script src="js/pages-plus.js"></script>
+<script src="js/pages-employer.js"></script>
+<script src="js/pages-info.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

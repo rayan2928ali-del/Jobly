@@ -1,0 +1,82 @@
+/* Pictures */
+.pic { display: block; overflow: hidden; border-radius: 18px } .pic svg { width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2,.7,.3,1) }
+.haspic { padding: 0 22px 22px; overflow: hidden } .haspic .pic { height: 150px; margin: 0 -22px; border-radius: 23px 23px 0 0 } .haspic:hover .pic svg, .cat:hover .pic svg { transform: scale(1.06) }
+.haspic .savebtn { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--card); color: var(--ink); box-shadow: 0 3px 10px #0003 } .haspic .savebtn:hover { background: var(--card); transform: scale(1.08) }
+.pic.wide { height: clamp(150px, 24vw, 230px); border-radius: 26px; margin-bottom: 28px }
+.why { display: flex; gap: 8px; align-items: center; margin: 0 -22px; padding: 8px 22px; background: var(--tint); font-size: .9rem; font-weight: 600 } .why svg.i { width: 18px; height: 18px }
+.cats { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr) } .cat { display: grid; padding: 0 0 4px; border: 0; background: none; color: var(--ink); text-align: left; font: 1rem/1.4 Inter, system-ui, sans-serif; cursor: pointer; border-radius: 22px } .cat .pic { aspect-ratio: 16 / 9; margin-bottom: 10px; border-radius: 22px } .cat b { font: 800 1.1rem var(--head) } .cat small { color: var(--mute); font-size: .9rem }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px } .collage .pic { aspect-ratio: 4 / 3 } .collage .pic:nth-child(2) { border-radius: 18px 60px 18px 18px } .collage .pic:nth-child(3) { border-radius: 18px 18px 18px 60px }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px } .strip .pic { height: 150px }
+.joinband { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 36px; background: var(--tint) }
+
+/* Hero scene */
+.hero .wrap { align-items: center; gap: 48px } .stage { position: relative; margin-block: 48px; --px: 0; --py: 0 } .stage .art { border-radius: 40px; align-self: auto; width: 100% }
+.stage [class^=p] { transition: translate .4s ease-out } .stage .p1 { translate: calc(var(--px) * -26px) calc(var(--py) * -18px) } .stage .p2 { translate: calc(var(--px) * -16px) 0 } .stage .p3 { translate: calc(var(--px) * -8px) 0 } .stage .p5 { translate: calc(var(--px) * 8px) 0 }
+.chip { position: absolute; display: flex; gap: 12px; align-items: center; padding: 12px 18px 12px 12px; border-radius: 20px; background: #fff; color: #101C30; font-size: .88rem; line-height: 1.35; box-shadow: 0 14px 34px #0006 } .chip b { display: block; font-size: .95rem } .chip svg.i { width: 40px; height: 40px; padding: 10px; border-radius: 13px; background: #101C30; color: #A3E635 }
+.chip.c1 { left: -22px; top: 16% } .chip.c2 { right: -14px; bottom: -20px } .chip.c2 svg.i { background: #A3E635; color: #101C30 }
+
+/* Account */
+.acct { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 20px; margin-left: 6px; border-radius: 99px; border: 2px solid var(--lime); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap } .acct:hover { background: #ffffff1c } .acct.in { padding: 4px 16px 4px 5px } .acct[aria-current] { background: var(--lime); color: var(--navy) }
+.avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: var(--navy); font: 800 1rem var(--head); text-transform: uppercase; flex: none } .acct[aria-current] .avatar { background: var(--navy); color: var(--lime) } .avatar.big { width: 76px; height: 76px; font-size: 2.2rem }
+.accthead { padding-block: clamp(32px, 5vw, 60px) } .accthead .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center } .accthead h1 { margin: 0 } .accthead p { margin: 4px 0 0; color: var(--mute) }
+.nums.links a { display: block; padding: 20px; border-radius: 22px; background: var(--soft); color: var(--ink); text-decoration: none; transition: transform .2s, background .2s } .nums.links a:hover { background: var(--tint); transform: translateY(-3px) }
+.resumebox { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 300px); gap: 40px; align-items: start } .resumebox .paper { position: static; min-height: 0 }
+.ticks { list-style: none; padding: 0; margin: 24px 0 0 } .ticks li { display: flex; gap: 12px; padding: 7px 0; font-weight: 500 } .ticks svg { color: var(--link) } .joinside { position: sticky; top: 92px }
+footer .btn { --ink: #fff; border-color: #49607f } .confetti { position: fixed; left: 50%; top: 45%; z-index: 60; pointer-events: none } .confetti i { position: absolute; width: 10px; height: 16px; border-radius: 3px }
+
+/* Opening animation */
+#intro { display: none } .intro #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; pointer-events: none; animation: gone 0s 1.75s both }
+#intro i { position: absolute; inset: 0; background: #101C30; animation: lift .7s 1.05s cubic-bezier(.75,0,.2,1) both } #intro div { position: relative; display: flex; align-items: center; gap: 18px; color: #fff; font: 800 clamp(3rem, 9vw, 5rem)/1 var(--head); letter-spacing: -.04em; animation: up .45s 1s ease-in both }
+#intro svg { width: 1.25em; animation: pop .6s .05s cubic-bezier(.3,1.6,.5,1) both } #intro path { stroke-dasharray: 30; animation: draw .5s .35s ease-out both } #intro b { animation: slide .5s .4s cubic-bezier(.2,.8,.3,1) both }
+.intro .hero { --w: 1.15s }
+@keyframes gone { to { visibility: hidden } } @keyframes lift { to { clip-path: circle(0 at 72% 46%) } from { clip-path: circle(130% at 72% 46%) } } @keyframes up { to { opacity: 0; transform: scale(1.08) } } @keyframes pop { from { transform: scale(0) rotate(-40deg) } } @keyframes slide { from { opacity: 0; transform: translateX(-24px) } } @keyframes draw { from { stroke-dashoffset: 30 } to { stroke-dashoffset: 0 } }
+
+/* Page transitions */
+.enter > * { animation: enter .45s cubic-bezier(.2,.7,.3,1) backwards } .enter > .navy:first-child { animation-name: fade }
+.enter .hero .txt > * { animation: enter .6s cubic-bezier(.2,.7,.3,1) backwards; animation-delay: calc(var(--w, 0s) + .05s) } .enter .hero .txt > :nth-child(2) { animation-delay: calc(var(--w, 0s) + .14s) } .enter .hero .txt > :nth-child(3) { animation-delay: calc(var(--w, 0s) + .22s) } .enter .hero .txt > :nth-child(4) { animation-delay: calc(var(--w, 0s) + .3s) }
+.enter .stage .art { animation: zoom .8s var(--w, 0s) cubic-bezier(.2,.7,.3,1) backwards }
+.chip { animation: bob 5s 1s ease-in-out infinite } .chip.c2 { animation-delay: 2.4s } .enter .chip { animation: pop .55s calc(var(--w, 0s) + .7s) cubic-bezier(.3,1.5,.5,1) backwards, bob 5s calc(var(--w, 0s) + 1.6s) ease-in-out infinite } .enter .chip.c2 { animation-delay: calc(var(--w, 0s) + 1.15s), calc(var(--w, 0s) + 2.6s) }
+.rv { opacity: 0; transform: translateY(28px) } .rv.in { opacity: 1; transform: none; transition: opacity .6s calc(var(--i) * 80ms), transform .6s calc(var(--i) * 80ms) cubic-bezier(.2,.7,.3,1) }
+@keyframes enter { from { opacity: 0; transform: translateY(18px) } } @keyframes fade { from { opacity: 0 } } @keyframes zoom { from { opacity: 0; transform: scale(.94) } } @keyframes bob { 50% { transform: translateY(-9px) } }
+.btn:active, .pick:active, .opt:active, .icon:active { transform: scale(.96) } .savebtn[aria-pressed=true] svg { animation: pop2 .35s } @keyframes pop2 { 50% { transform: scale(1.35) } }
+#toast span, dialog[open], .panel { animation: enter .3s cubic-bezier(.2,.7,.3,1) } #nav.open a { animation: enter .3s backwards } #nav.open a:nth-child(2) { animation-delay: 40ms } #nav.open a:nth-child(3) { animation-delay: 80ms } #nav.open a:nth-child(4) { animation-delay: .12s }
+
+/* Video lessons */
+.tabs { scrollbar-width: none }
+.planbar { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding: clamp(22px, 4vw, 40px); margin-bottom: 32px; border-radius: 30px; background: var(--tint) } .planbar.navy { background: var(--navy) } .planbar h2, .planbar h3, .planbar p { margin: 0 } .planbar .ticks { margin-top: 14px } .price b { font: 800 clamp(2.8rem, 7vw, 4rem)/1 var(--head) } .price .btn { margin-top: 14px }
+.lesson .pic { position: relative; height: 170px } .playdot { position: absolute; inset: 0; margin: auto; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--navy); box-shadow: 0 6px 20px #0005; transition: transform .25s } .lesson:hover .playdot { transform: scale(1.1) } .haspic .playdot svg.i { width: 26px; height: 26px } .playdot svg { fill: currentColor } .locked .playdot { background: var(--navy); color: #fff } .locked .playdot svg { fill: none } .locked .pic > svg { filter: saturate(.55) brightness(.8) }
+.watch { max-width: 900px } .watch video { width: 100%; border-radius: 26px; background: #000 } .player { overflow: hidden; border-radius: 30px; background: var(--navy); color: #fff } .player .pic { aspect-ratio: 16 / 8; border-radius: 0 } .cap { padding: 26px clamp(20px, 4vw, 38px) 6px; min-height: 148px } .cap h2 { margin-bottom: 8px } .cap p { font-size: 1.15rem; color: #c6d0e0 } .enter2, .enter2 + * { animation: enter .45s cubic-bezier(.2,.7,.3,1) }
+.plbar { display: flex; gap: 6px; padding: 0 clamp(20px, 4vw, 38px); animation: none !important } .plbar i { flex: 1; height: 6px; border-radius: 9px; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 / 0 100%, #ffffff2e } .plbar .full { background-size: 100% 100% } .plbar .here { background-size: 8% 100% } .plbar .run { animation: fill 7s linear both } @keyframes fill { to { background-size: 100% 100% } }
+.plctl { display: flex; align-items: center; gap: 8px; padding: 18px clamp(20px, 4vw, 38px) 24px } .plctl .icon:disabled { opacity: .35 } .plctl svg { fill: none } #pl-play svg { fill: currentColor }
+
+/* Replies */
+.reply { display: flex; gap: 14px; padding: 16px 18px; margin-bottom: 16px; border-radius: 20px 20px 20px 6px; background: var(--soft); border: 1px solid var(--line) } .reply p { margin: 2px 0 0 } .reply .avatar { width: 40px; height: 40px }
+.badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: var(--lime); color: var(--navy); font-size: .8rem; font-weight: 700 } #nav a[aria-current] .badge { background: var(--navy); color: #fff }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } #menu { position: relative } #menu.dot::after { content: ''; position: absolute; top: 8px; right: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--lime); border: 2px solid var(--navy) }
+
+/* Interview coach */
+[hidden] { display: none !important } .coach { margin: -4px 0 20px } .thread { display: flex; flex-direction: column; gap: 14px; margin: 24px 0 }
+.thread .msg { max-width: min(92%, 620px); padding: 14px 18px; border-radius: 22px 22px 22px 6px; font-size: 1rem; overflow-wrap: anywhere } .thread .msg.me { border-radius: 22px 22px 6px 22px } .thread .msg b { display: block; font-size: .85rem; margin-bottom: 3px } .thread .msg span { white-space: pre-line } .thread .msg:not(.me) { background: var(--tint); border-color: transparent }
+.thinking span { animation: twinkle 1.4s ease-in-out infinite } .micbtn { min-height: 46px } .micbtn.rec { background: #c92a1e; border-color: #c92a1e; color: #fff } .micbtn.rec svg { animation: twinkle 1s ease-in-out infinite }
+#coach-go:disabled { opacity: .55; cursor: default }
+
+/* Moving artwork */
+[class^=a-] { transform-box: fill-box; transform-origin: 50% 100% }
+.a-steam { animation: steam 2.8s ease-in-out infinite } .a-sway { animation: sway 4s ease-in-out infinite } .a-sway.slow { animation-duration: 7s; --deg: 1.5deg } .a-tail { transform-origin: 0 100%; animation: tail .9s ease-in-out infinite alternate } .stage .a-tail { animation-duration: 2.2s }
+.a-swing { transform-origin: 50% 0; animation: sway 3.6s ease-in-out infinite } .a-wave { transform-origin: 8% 92%; animation: wave 4.5s ease-in-out infinite } .a-tilt { transform-origin: 50% 90%; animation: tilt 5s ease-in-out infinite } .a-blink { transform-origin: 50% 50%; animation: blink 4.4s infinite }
+.a-glow { transform-origin: 50% 50%; animation: glow 4s ease-in-out infinite } .a-flame { animation: flame .7s ease-in-out infinite alternate } .a-twinkle { animation: twinkle 2.4s ease-in-out infinite } .a-lamp { animation: lamp 9s infinite } .a-drift { animation: drift 16s ease-in-out infinite alternate } .a-fly { animation: fly 22s linear infinite }
+.a-bob { animation: lilt 3s ease-in-out infinite } .a-pop { animation: popcorn 1.6s ease-out infinite } .a-bar { animation: bar 3.2s ease-in-out infinite } .a-cursor { animation: twinkle 1s steps(2) infinite } .a-draw { stroke-dasharray: 190; animation: chalk 6s ease-in-out infinite }
+.d2 { animation-delay: -1.3s !important } .d3 { animation-delay: -2.1s !important }
+.pic:not(.live) *, .stage:not(.live) .art * { animation-play-state: paused }
+@keyframes steam { from { opacity: 0; transform: translateY(6px) } 45% { opacity: .9 } to { opacity: 0; transform: translateY(-9px) } } @keyframes sway { 0%, 100% { transform: rotate(calc(-1 * var(--deg, 3deg))) } 50% { transform: rotate(var(--deg, 3deg)) } } @keyframes tail { from { transform: rotate(-12deg) } to { transform: rotate(14deg) } }
+@keyframes wave { 0%, 45%, 100% { transform: rotate(0) } 8%, 24%, 38% { transform: rotate(-11deg) } 16%, 31% { transform: rotate(9deg) } } @keyframes tilt { 0%, 55%, 100% { transform: rotate(0) } 65%, 90% { transform: rotate(5deg) } } @keyframes blink { 0%, 94%, 100% { transform: scaleY(1) } 97% { transform: scaleY(.1) } }
+@keyframes glow { 50% { transform: scale(1.12) } } @keyframes flame { from { transform: scale(1, .92) } to { transform: scale(.94, 1.1) } } @keyframes twinkle { 50% { opacity: .35 } } @keyframes lamp { 0%, 60%, 100% { opacity: 1 } 64%, 92% { opacity: .35 } } @keyframes drift { from { transform: translateX(-14px) } to { transform: translateX(26px) } } @keyframes fly { from { transform: translate(-330px, 20px) } to { transform: translate(420px, -40px) } }
+@keyframes lilt { 50% { transform: translateY(-4px) } } @keyframes popcorn { from { transform: translateY(16px); opacity: 0 } 45% { transform: translateY(-12px); opacity: 1 } to { transform: translateY(14px); opacity: 0 } } @keyframes bar { 50% { transform: scaleY(.6) } } @keyframes chalk { from { stroke-dashoffset: 190 } 50%, 90% { stroke-dashoffset: 0 } to { stroke-dashoffset: 0; opacity: 0 } }
+
+@media (max-width: 1080px) { #nav a { padding-inline: 11px } .chip.c1 { left: -8px } .chip.c2 { right: -8px } }
+@media (max-width: 900px) { .acct { margin-left: auto } #theme { margin-left: 0 } .joinside, .resumebox .paper { position: static } .resumebox { grid-template-columns: minmax(0, 1fr) } .cats { grid-template-columns: 1fr 1fr } .strip { grid-template-columns: 1fr 1fr } }
+@media (max-width: 720px) { .joinband { grid-template-columns: minmax(0, 1fr); gap: 24px } .hero .wrap { gap: 0 } .stage { margin-block: 32px 56px } .stage .art { border-radius: 28px } .chip { font-size: .8rem; padding: 8px 14px 8px 8px } .chip b { font-size: .85rem } .chip svg.i { width: 32px; height: 32px; padding: 7px } .strip .pic { height: 110px } }
+@media (max-width: 400px) { .acct .nm { display: none } .acct.in { padding: 4px } .bar { gap: 4px } }
+:root[data-motion=off] :is(*, *::before) { animation: none !important; transition: none !important } :root[data-motion=off] #intro { display: none }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } .intro #intro { display: none } }
+@media print { .rv { opacity: 1; transform: none } }
